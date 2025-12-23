@@ -45,6 +45,13 @@ struct Point {
     }
 };
 
+enum Side { UP, DOWN, LEFT, RIGHT };
+
+struct Edge {
+    Point beg, end;
+    Side side;
+};
+
 auto part1(const vector<Point> &points)
 {
     int64_t ans = 0;
@@ -61,8 +68,61 @@ auto part1(const vector<Point> &points)
     return ans;
 }
 
+void determine_side(Edge &curr, const Edge &prev) {
+    bool is_vert = (curr.beg.x == curr.end.x);
+    if (is_vert) {
+        bool moving_up = curr.end.y < curr.beg.y;
+        bool left_of_prev = prev.beg.x > curr.end.x;
+        if ( (left_of_prev && !moving_up && prev.side == DOWN) ||
+             (!left_of_prev && !moving_up && prev.side == UP) ||
+             (!left_of_prev && moving_up && prev.side == DOWN) ||
+             (left_of_prev && moving_up && prev.side == UP) )
+        {
+            curr.side = RIGHT;
+        } else {
+            curr.side = LEFT;
+        }
+    } else {
+        bool moving_right = curr.end.x > curr.beg.x;
+        bool above_prev = curr.beg.y < prev.beg.y;
+        if ( (!moving_right && above_prev && prev.side == RIGHT) || 
+             (moving_right && above_prev && prev.side == LEFT) ||
+             (moving_right && !above_prev && prev.side == RIGHT) ||
+             (moving_right && !above_prev && prev.side == LEFT) )
+        {
+            curr.side = UP;
+        } else {
+            curr.side = DOWN;
+        }
+    }
+}
+
+auto build_edges(const vector<Point> &points) {
+    vector<Edge> edges;
+    // find the edges
+    for (int i=0; i<points.size(); i++) {
+        auto beg = points[i % points.size()];
+        auto end = points[(i+1) % points.size()];
+        Edge edge = Edge{beg, end, DOWN};
+        if (i != 0) {
+            determine_side(edge, edges[i-1]);
+        } else {
+            // just pick an orientation, we'll swap it if we're wrong
+            if (beg.x == end.x) {
+                edge.side = RIGHT;
+            } else {
+                edge.side = DOWN;
+            }
+        }
+        edges.push_back(edge);
+    }
+    return edges;
+}
+
+
 auto part2(const vector<Point> &points) {
     int64_t ans = 0;
+    auto edges = build_edges(points);
     return ans;
 }
 
