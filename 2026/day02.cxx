@@ -4,8 +4,9 @@
 #include <cctype>
 #include <print>
 
+using std::println;
 
-//                       012345
+//                             012345
 const std::string waypoints = "roygbv";
 
 auto buildDistances() {
@@ -49,7 +50,6 @@ int maxSteps(const std::string &programStr, auto &distances) {
     for (char wp : programStr) {
         programMap[wp]++;
     }    
-    // std::println("{}",programMap);
 
     char currentWayPoint = 'r';
     int numSteps = 0;
@@ -66,16 +66,13 @@ int maxSteps(const std::string &programStr, auto &distances) {
 
 int main(int argc, char *argv[]) {
     auto distances = buildDistances();
-    // std::println("{}", distances);
 
     std::ifstream fin(argv[1]);
     std::string program;
     while (std::getline(fin,program)) {
-        std::println("Part 1: {}", numSteps(program, distances));
-        std::println("Part 2: {}", maxSteps(program, distances));
+        println("Part 1: {}", numSteps(program, distances));
+        println("Part 2: {}", maxSteps(program, distances));
     }
-
-    // std::cout << "Part 2:  " << std::get<0>(mins[0]) * std::get<0>(mins[1]) * std::get<0>(mins[2]) << std::endl;
 
     return 0;
 }
