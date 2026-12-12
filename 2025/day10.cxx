@@ -18,6 +18,7 @@
 #include <set>
 #include <queue>
 #include <charconv>
+#include "day10.h"
 
 using std::cout;
 using std::endl;
@@ -83,35 +84,8 @@ int fewest_presses_for_lights(const Machine &m) {
 }
 
 int fewest_presses_for_joltages(const Machine &m) {
-    auto exceeds = [](const vector<int> &a, const vector<int> &b) {
-        for (auto aptr=a.begin(), bptr=b.begin(); aptr != a.end(); aptr++, bptr++) {
-            if (*aptr > *bptr) {
-                return true;
-            }
-        }
-        return false;
-    };
-
-    set<vector<int>> visited;
-    list<Node2> tovisit = {Node2{vector<int>(m.joltages.size()),0}};
-    while (!tovisit.empty()) {
-        Node2 n = tovisit.front();
-        std::println("looking at {} after {} presses",n.joltages,n.depth);
-        tovisit.pop_front();
-        visited.insert(n.joltages);
-        for (auto button : m.buttons) {
-            auto new_joltages = push_button_for_joltages(n.joltages, button);
-            if (m.joltages == new_joltages) {
-                return n.depth+1;
-            }
-            if (!visited.contains(new_joltages) && !exceeds(new_joltages,m.joltages)) {
-                tovisit.push_back({new_joltages,n.depth+1});
-            }
-        }
-   }
     return 0;
 }
-
 
 auto part1(const vector<Machine> &machines)
 {

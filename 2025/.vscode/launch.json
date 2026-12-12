@@ -8,6 +8,7 @@
             "program": "${fileDirname}/${fileBasenameNoExtension}",
             "stopAtEntry": true,
             "cwd": "${fileDirname}",
+            "args": ["sample09.txt"],
             "environment": [],
             "externalConsole": false,
             "MIMode": "lldb",

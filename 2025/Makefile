@@ -1,6 +1,8 @@
 # Find all dayNN.cxx files, extract NN, sort numerically, take the largest
 LATEST := $(shell ls day*.cxx 2>/dev/null | sed -E 's/day([0-9]+)\.cxx/\1/' | sort -n | tail -1)
 
+.PRECIOUS: day%
+
 # Default target: run the latest day
 default: run$(LATEST)
 
@@ -13,5 +15,5 @@ day%: day%.cxx
 run%: day% input%.txt sample%.txt
 	@echo "# Sample"
 	@./$< sample$*.txt
-	@echo "# Real"
-	@./$< input$*.txt
+	# @echo "# Real"
+	# @./$< input$*.txt
