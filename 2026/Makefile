@@ -15,3 +15,7 @@ run%: day% input%.txt sample%.txt
 	@./$< sample$*.txt
 	@echo "# Real"
 	@./$< input$*.txt
+
+# Pattern rule: run sample + real inputs
+run05: day05
+	@./$<
