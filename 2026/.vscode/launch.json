@@ -2,11 +2,11 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Debug current day (sample04)",
+            "name": "Debug current day (sample06)",
             "type": "lldb-dap",
             "request": "launch",
             "program": "${workspaceFolder}/${fileBasenameNoExtension}",
-            "args": ["sample04.txt"],
+            "args": ["input06.txt"],
             "cwd": "${workspaceFolder}",
             "preLaunchTask": "build day"
         }
