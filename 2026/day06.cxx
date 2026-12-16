@@ -91,39 +91,88 @@ int solveProblem(Problem &problem) {
 
     // for every element in the queue, it already has a location and one of it's neighbors has a location
     while (true) {
-        println("cur: {}", cur);
-        if (cur == -1 || cur == 612) {
+        println("cur: {} @ {}", cur, problem[cur].location);
+        // REMOVE: quit late
+        if (problem[cur].location == middle) {
+            return cur;
+        }
+        if (cur == -1) {
             println("oops");
+            return -1;
         }
         // find (at most two) "unvisited" neighbors
-        // one is east; it's already in the list
         east = -1;
+        south = -1;
+        // things are weird at the beginning and end of rows
+        // at the end, we have no east neighbor
+        // at the beginning, south neighbor is deficient
+        // on the first row, east neighbor has not been seen
+        const bool onEdge = problem[cur].neighbors.size() < 4;
         for (auto n : problem[cur].neighbors) {
             // did we already visit this one
-            if (problem[n].location != -1 && problem[n].location < problem[cur].location) continue;
-            // east neighbor is either an edge or I saw it from the previous row scan
-            else if (problem[n].neighbors.size() < 4 || problem[n].location != -1) {
-                east = n;
-                problem[n].location = problem[cur].location + 1;
+            if (problem[n].location != -1 && problem[n].location < problem[cur].location) {
+                if (problem[n].location == problem[cur].location - 1) {
+                    println("\twest: {}", n);
+                } else if (problem[n].location == problem[cur].location - width) {
+                    println("\tnorth: {}", n);
+                } else {
+                    println("bad neighbor: {}", n);
+                    return -1;
+                }
+                continue;
             }
-            else if (problem[n].location == -1) {
+            // east neighbor I have seen before
+            else if (problem[n].location == problem[cur].location + 1) {
+                east = n;
+                problem[east].location = problem[cur].location + 1;
+                println("\teast: {}", east);
+            }
+            // end of row: unknown neighbor is south
+            else if (problem[cur].location % width == 0 && problem[n].location == -1) {
                 // south neighbor will always be internal, because we stop halfway through
+                problem[n].location = problem[cur].location + width;
+                println("\tsouth: {}", n);
                 if (nextSouth == -1) {
                     nextSouth = n;
-                    println("new south: {}",nextSouth);
+                    println("new nextSouth: {}",nextSouth);
                 }
+                // quit early
+                // if (problem[n].location == middle) {
+                //     return n;
+                // }
+            }
+            // east neighbor is either top edge
+            // this is still wrong
+            else if (problem[n].neighbors.size() == 3 && problem[n].location != -1) {
+                east = n;
+                problem[east].location = problem[cur].location + 1;
+                println("\teast: {}", east);
+            }
+            // internal south neighbor
+            else if (problem[n].location == -1) {
+                // south neighbor will always be internal, because we stop halfway through
                 problem[n].location = problem[cur].location + width;
-                if (problem[n].location == middle) {
-                    return n;
+                println("\tsouth: {}", n);
+                if (nextSouth == -1) {
+                    nextSouth = n;
+                    println("new nextSouth: {}",nextSouth);
                 }
+                // quit early
+                // if (problem[n].location == middle) {
+                //     return n;
+                // }
+            } else {
+                println("bad neighbor: {} @ {}", n, problem[n].location);
+                return -1;
             }
         }
         if (east == -1) {
             if (nextSouth == -1) {
-                println("oops");
+                println("don't know where to go");
+                return -1;
             }
             cur = nextSouth;
-            println("new row: {}",cur);
+            println("starting new row: {} @ {}",cur,problem[cur].location);
             nextSouth = -1;
         } else {
             cur = east;
