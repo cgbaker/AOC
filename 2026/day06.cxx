@@ -139,6 +139,10 @@ int solveProblem(Problem &problem) {
             }
         }
 
+        if (south == -1) {
+            println("oops; no south");
+            return -1;
+        }
         if (east != -1)
         {
             problem[east].location = problem[cur].location + 1;
