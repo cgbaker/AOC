@@ -6,7 +6,7 @@
             "type": "lldb-dap",
             "request": "launch",
             "program": "${workspaceFolder}/${fileBasenameNoExtension}",
-            "args": ["input06.txt"],
+            "args": ["sample06.txt"],
             "cwd": "${workspaceFolder}",
             "preLaunchTask": "build day"
         }
