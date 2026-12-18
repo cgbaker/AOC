@@ -79,8 +79,26 @@ void readProblem(std::istream &in, Positions &positions, Instructions &instructi
   }
 }
 
-int solveProblem(Positions &positions, Instructions &instructions) {
-    return -1;
+Point evaluate(string label, Positions &positions, Instructions &instructions) {
+    if (positions.contains(label)) {
+        return positions.at(label);
+    }
+    auto [iType, delta, a, b] = instructions.at(label);
+    Point value{};
+    switch (iType) {
+        case InstructionType::Between: 
+            value = (evaluate(a, positions, instructions) + evaluate(b, positions, instructions))/2;
+            break;
+        case InstructionType::Delta:
+            value = evaluate(a, positions, instructions) + delta;
+            break;
+    }
+    positions[label] = value;
+    return value;
+}
+
+Point solveProblem(Positions &positions, Instructions &instructions) {
+    return evaluate("SHOVEL", positions, instructions);
 }
 
 int main(int argc, char *argv[]) {
@@ -90,9 +108,6 @@ int main(int argc, char *argv[]) {
     Instructions instructions;
 
     readProblem(fin, positions, instructions);
-
-    println("Positions: {}", positions);
-    println("Instructions: {}", instructions);
 
     println("Part 1: {}", solveProblem(positions, instructions));
 

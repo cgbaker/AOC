@@ -19,6 +19,7 @@ struct Point {
     constexpr Point operator*(int k) const { return {x * k, y * k}; }
     constexpr Point &operator+=(const Point &o) { x += o.x; y += o.y; return *this; }
     constexpr Point &operator-=(const Point &o) { x -= o.x; y -= o.y; return *this; }
+    constexpr Point operator/(int k) const { return {x / k, y / k}; }
 
     constexpr int manhattan(const Point &o) const {
         return std::abs(x - o.x) + std::abs(y - o.y);
