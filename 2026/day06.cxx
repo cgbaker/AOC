@@ -20,7 +20,7 @@ using std::map;
 using std::set;
 using std::string;
 using std::queue;
-using utils::Point;
+using Point = utils::Point<int>;
 
 struct Node {
     set<int> neighbors;
