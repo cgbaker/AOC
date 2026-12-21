@@ -1,0 +1,6 @@
+[submodule "third_party/mdspan"]
+	path = third_party/mdspan
+	url = https://github.com/kokkos/mdspan.git
+[submodule "third_party/stdBLAS"]
+	path = third_party/stdBLAS
+	url = https://github.com/kokkos/stdBLAS.git

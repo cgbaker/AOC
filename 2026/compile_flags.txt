@@ -1,1 +1,5 @@
 -std=c++2c
+-DMDSPAN_USE_PAREN_OPERATOR=1
+-isystem../third_party/stdBLAS/include
+-isystem../third_party/stdBLAS/include/experimental
+-isystem../third_party/mdspan/include
