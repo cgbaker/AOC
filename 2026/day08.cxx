@@ -29,7 +29,7 @@ using std::variant;
 
 struct PasswordParams {
     string seed;
-    int start, length;
+    int64_t start, length;
 };
 
 template <>
@@ -49,9 +49,9 @@ PasswordParams readProblem(std::istream &in) {
     return p;
 }
 
-int findRound(int offset) {
-    int k=0;
-    int acc = 0;
+int64_t findRound(int64_t offset) {
+    int64_t k=0;
+    int64_t acc = 0;
     while (offset > acc) {
         ++k;
         acc += k;
@@ -59,7 +59,7 @@ int findRound(int offset) {
     return k;
 }
 
-char getChar(PasswordParams params, int idx) {
+char getChar(PasswordParams params, int64_t idx) {
     /*
        we want the character at idx
        we started with startLen chars
@@ -81,7 +81,7 @@ char getChar(PasswordParams params, int idx) {
        startLen + 1 + 2 + 3 + 4 + 5 + 6 = startLen + 21
 
     */
-    int startLen = params.seed.size();
+    int64_t startLen = params.seed.size();
     if (idx <= startLen) {
         return params.seed[idx-1];
     }    
@@ -94,17 +94,17 @@ char getChar(PasswordParams params, int idx) {
                         2*k-1      2*k-2              k
     */
 
-    int offset = idx - startLen;
-    int round = findRound(offset);
-    int base = startLen + (round*round - round)/2 + 1;
-    int posInRound = idx - base + 1;
-    int progenitor = 2*round-posInRound;
+    int64_t offset = idx - startLen;
+    int64_t round = findRound(offset);
+    int64_t base = startLen + (round*round - round)/2 + 1;
+    int64_t posInRound = idx - base + 1;
+    int64_t progenitor = 2*round-posInRound;
     return getChar(params, progenitor);
 }
 
 string generatePassword(PasswordParams params) {
     string password;
-    for (int i=params.start; i < params.start+params.length; ++i) {
+    for (int64_t i=params.start; i < params.start+params.length; ++i) {
         password.push_back(getChar(params, i));
     }
 
@@ -118,6 +118,7 @@ int main(int argc, char *argv[]) {
     println("seed/params: {}", params);
 
     println("Part 1: {}", generatePassword(params));
+    params.start += 100000000000000;
     println("Part 2: {}", generatePassword(params));
 
     return 0;
